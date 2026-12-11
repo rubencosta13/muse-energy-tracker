@@ -11,13 +11,15 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py db.py calculations.py charts.py excel_export.py sample_data.py ./
+COPY app.py db.py calculations.py charts.py excel_export.py sample_data.py docker-entrypoint.sh ./
 
-# Run as a non-root user; /app/data is the persistent volume.
+# The entrypoint starts as root only to fix ownership of the bind-mounted
+# /app/data volume, then drops to the non-root appuser to run the app.
 RUN useradd --create-home appuser \
     && mkdir -p /app/data/bills \
-    && chown -R appuser:appuser /app
-USER appuser
+    && chown -R appuser:appuser /app \
+    && chmod +x /app/docker-entrypoint.sh
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
 
 EXPOSE 8501
 
