@@ -7,4 +7,4 @@ set -e
 mkdir -p /app/data/bills
 chown -R appuser:appuser /app/data
 
-exec su appuser -s /bin/sh -c 'exec "$@"' sh "$@"
+exec runuser -u appuser -- "$@"
