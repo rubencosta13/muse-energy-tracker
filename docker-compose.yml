@@ -1,0 +1,11 @@
+services:
+  electricity-tracker:
+    build: .
+    container_name: electricity-bill-tracker
+    ports:
+      - "8501:8501"
+    volumes:
+      # SQLite database + uploaded bill PDFs live here, on your machine,
+      # so they survive container rebuilds.
+      - ./data:/app/data
+    restart: unless-stopped
